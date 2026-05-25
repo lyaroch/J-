@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jackson's Recovery Guide 🤙</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: #f0f0eb;
+  color: #111;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+a { color: #ff5c00; text-decoration: none; font-weight: 600; }
+a:hover { text-decoration: underline; }
+
+/* ── HERO ── */
+.hero {
+  background: #111;
+  color: #f0f0eb;
+  text-align: center;
+  padding: 72px 24px 64px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(255,92,0,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #ff5c00;
+  margin-bottom: 20px;
+  position: relative; z-index:1;
+}
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(72px, 18vw, 160px);
+  line-height: .88;
+  letter-spacing: 2px;
+  position: relative; z-index:1;
+  color: #f0f0eb;
+}
+.hero h1 .orange { color: #ff5c00; display: block; }
+.hero-sub {
+  margin-top: 24px;
+  font-size: 16px;
+  color: #aaa;
+  max-width: 440px;
+  margin-left: auto; margin-right: auto;
+  line-height: 1.65;
+  position: relative; z-index:1;
+}
+.hero-sub strong { color: #f0f0eb; }
+
+/* ── COUNTDOWN ── */
+.countdown-wrap {
+  background: #111;
+  padding: 48px 24px;
+  text-align: center;
+  border-top: 1px solid #222;
+}
+.countdown-wrap .eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #ff5c00;
+  margin-bottom: 10px;
+}
+.countdown-wrap h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(28px, 6vw, 48px);
+  color: #f0f0eb;
+  margin-bottom: 32px;
+}
+.ticker {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.tick {
+  background: #1c1c1c;
+  border: 1px solid #333;
+  border-radius: 14px;
+  padding: 18px 22px;
+  min-width: 82px;
+}
+.tick-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  color: #ff5c00;
+  line-height: 1;
+  display: block;
+}
+.tick-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #888;
+  margin-top: 6px;
+  display: block;
+}
+.target-date {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: #555;
+  letter-spacing: 2px;
+}
+
+/* ── QUOTE BAR ── */
+.quote-bar {
+  background: #ff5c00;
+  padding: 32px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: background .2s;
+  position: relative;
+}
+.quote-bar:hover { background: #e04e00; }
+.quote-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(22px, 5vw, 40px);
+  color: #111;
+  line-height: 1.15;
+  max-width: 760px;
+  margin: 0 auto 8px;
+  transition: opacity .25s;
+}
+.quote-attr {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(0,0,0,0.5);
+  text-transform: uppercase;
+}
+.quote-hint {
+  position: absolute;
+  bottom: 10px; right: 16px;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  color: rgba(0,0,0,0.3);
+  letter-spacing: 1px;
+}
+
+/* ── MILESTONES ── */
+.section {
+  padding: 64px 24px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #ff5c00;
+  margin-bottom: 10px;
+}
+.sec-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 9vw, 72px);
+  line-height: 1;
+  margin-bottom: 36px;
+  color: #111;
+}
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before {
+  content:''; position:absolute;
+  left:8px; top:0; bottom:0; width:2px;
+  background:#ddd;
+}
+.milestone {
+  position: relative;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+.m-dot {
+  position:absolute; left:-22px; top:16px;
+  width:16px; height:16px; border-radius:50%;
+  background:#ddd; border:2px solid #ccc;
+  display:flex; align-items:center; justify-content:center;
+  transition: all .3s; z-index:1;
+}
+.m-dot svg { width:8px; height:8px; fill:none; stroke:#fff; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; opacity:0; transition:opacity .2s; }
+.milestone.done .m-dot { background:#ff5c00; border-color:#ff5c00; box-shadow:0 0 12px rgba(255,92,0,.45); }
+.milestone.done .m-dot svg { opacity:1; }
+.m-card {
+  background:#111;
+  border:1px solid #222;
+  border-radius:14px;
+  padding:18px 20px;
+  display:flex; gap:14px; align-items:center;
+  transition: border-color .25s, transform .2s;
+}
+.milestone:hover .m-card { border-color:#ff5c00; transform:translateX(3px); }
+.milestone.done .m-card { background:#1a0d00; border-color:#ff5c00; }
+.m-icon { font-size:22px; flex-shrink:0; }
+.m-info { flex:1; }
+.m-date { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:2px; color:#ff5c00; text-transform:uppercase; margin-bottom:3px; }
+.m-name { font-size:15px; font-weight:700; color:#f0f0eb; margin-bottom:2px; }
+.m-desc { font-size:12px; color:#999; }
+.m-badge {
+  font-family:'Space Mono',monospace; font-size:9px; letter-spacing:1px;
+  text-transform:uppercase; padding:5px 10px; border-radius:6px;
+  background:#222; color:#888; flex-shrink:0; transition:all .3s;
+}
+.milestone.done .m-badge { background:#ff5c00; color:#111; font-weight:700; }
+
+/* ── RIPPLE / FLASH ── */
+.ripple-overlay { position:fixed; inset:0; pointer-events:none; z-index:9999; display:flex; align-items:center; justify-content:center; }
+.rring { position:absolute; border-radius:50%; border:3px solid #ff5c00; animation:rOut .9s ease-out forwards; }
+@keyframes rOut { 0%{width:0;height:0;opacity:1;} 100%{width:440px;height:440px;margin:-220px;opacity:0;} }
+.flash-text { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:10000; font-family:'Bebas Neue',sans-serif; font-size:clamp(52px,12vw,100px); color:#ff5c00; text-align:center; pointer-events:none; animation:fIn 2s ease-out forwards; text-shadow:0 0 40px rgba(255,92,0,.5); line-height:1.1; }
+@keyframes fIn { 0%{opacity:0;transform:translate(-50%,-50%) scale(.7);} 20%{opacity:1;transform:translate(-50%,-50%) scale(1.05);} 70%{opacity:1;transform:translate(-50%,-50%) scale(1);} 100%{opacity:0;transform:translate(-50%,-50%) scale(.95);} }
+
+/* ── PROGRESS BARS ── */
+.progress-wrap {
+  background: #111;
+  padding: 64px 24px;
+  border-top: 1px solid #222;
+  border-bottom: 1px solid #222;
+}
+.progress-inner { max-width:860px; margin:0 auto; }
+.progress-inner .eyebrow { color:#ff5c00; }
+.progress-inner .sec-title { color:#f0f0eb; }
+.buckets-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(150px,1fr));
+  gap:14px;
+}
+.bucket {
+  background:#1c1c1c;
+  border:1px solid #333;
+  border-radius:14px;
+  padding:20px 16px;
+}
+.bucket-icon { font-size:22px; margin-bottom:8px; }
+.bucket-name { font-family:'Bebas Neue',sans-serif; font-size:20px; color:#f0f0eb; margin-bottom:12px; }
+.bar-bg { background:#333; border-radius:99px; height:7px; overflow:hidden; margin-bottom:7px; }
+.bar-fill { height:100%; border-radius:99px; background:#ff5c00; width:0%; transition:width .5s cubic-bezier(.4,0,.2,1); }
+.bar-pct { font-family:'Space Mono',monospace; font-size:13px; color:#ff5c00; font-weight:700; }
+.bar-count { font-size:11px; color:#666; margin-top:2px; }
+
+/* ── BIG BETS ── */
+.bets-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(190px,1fr));
+  gap:14px;
+  margin-top:36px;
+}
+.bet {
+  background:#111;
+  border:1px solid #222;
+  border-radius:16px;
+  padding:26px 20px;
+  text-align:center;
+  transition:border-color .2s, transform .2s;
+}
+.bet:hover { border-color:#ff5c00; transform:translateY(-3px); }
+.bet-icon { font-size:32px; margin-bottom:12px; }
+.bet-title { font-family:'Bebas Neue',sans-serif; font-size:24px; color:#ff5c00; margin-bottom:7px; }
+.bet-desc { font-size:13px; color:#aaa; line-height:1.6; }
+
+/* ── WEEKS ── */
+.weeks-section { padding:64px 24px; max-width:860px; margin:0 auto; }
+
+.week-block { margin-bottom:16px; border-radius:18px; overflow:hidden; border:1px solid #ddd; }
+
+.week-header {
+  background:#111;
+  padding:22px 26px;
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  user-select:none;
+  transition:background .2s;
+}
+.week-header:hover { background:#1a1a1a; }
+
+.week-header-left {}
+.week-num-label { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:3px; text-transform:uppercase; color:#666; margin-bottom:4px; }
+.week-title-text { font-family:'Bebas Neue',sans-serif; font-size:30px; color:#f0f0eb; line-height:1; }
+.week-vibe { font-family:'Space Mono',monospace; font-size:10px; color:#555; margin-top:4px; font-style:italic; }
+
+.week-header .accent { color:#ff5c00; }
+.week-chevron { font-size:20px; color:#ff5c00; transition:transform .3s; flex-shrink:0; }
+.week-block.open .week-chevron { transform:rotate(180deg); }
+
+.week-body { display:none; background:#f7f7f2; }
+.week-block.open .week-body { display:block; }
+
+/* ── BUCKET GROUP ── */
+.bucket-group { border-bottom:1px solid #e0e0d8; }
+.bucket-group:last-child { border-bottom:none; }
+
+.bucket-header {
+  padding:16px 24px;
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background:#f0f0eb;
+  user-select:none;
+  transition:background .15s;
+}
+.bucket-header:hover { background:#e8e8e2; }
+
+.bucket-header-left { display:flex; align-items:center; gap:10px; }
+.bucket-header-icon { font-size:18px; }
+.bucket-header-name { font-family:'Bebas Neue',sans-serif; font-size:22px; color:#111; }
+.bucket-header-count { font-family:'Space Mono',monospace; font-size:10px; color:#888; }
+.bucket-chevron { font-size:14px; color:#ff5c00; transition:transform .3s; flex-shrink:0; }
+.bucket-group.open .bucket-chevron { transform:rotate(180deg); }
+
+.bucket-body { display:none; padding:12px 16px 16px; }
+.bucket-group.open .bucket-body { display:block; }
+
+/* ── ACTIVITY CARD ── */
+.act-card {
+  background:#111;
+  border:1px solid #2a2a2a;
+  border-radius:14px;
+  margin-bottom:10px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:border-color .2s;
+}
+.act-card:last-child { margin-bottom:0; }
+.act-card:hover { border-color:#ff5c00; }
+.act-card.open { border-color:#ff5c00; }
+.act-card.checked { border-color:rgba(255,92,0,.5); background:#0f0800; }
+
+.act-top {
+  padding:16px 18px;
+  display:flex; align-items:flex-start; gap:12px;
+}
+
+.act-checkbox {
+  width:20px; height:20px; border-radius:5px;
+  border:2px solid #444; flex-shrink:0; margin-top:2px;
+  display:flex; align-items:center; justify-content:center;
+  transition:all .2s; background:transparent;
+}
+.act-card.checked .act-checkbox { background:#ff5c00; border-color:#ff5c00; }
+.act-checkbox svg { width:10px; height:10px; fill:none; stroke:#111; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; opacity:0; transition:opacity .15s; }
+.act-card.checked .act-checkbox svg { opacity:1; }
+
+.act-top-content { flex:1; min-width:0; }
+.act-tags { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:5px; }
+.tag { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:1px; text-transform:uppercase; padding:3px 7px; border-radius:4px; font-weight:700; }
+.tag-mech { background:rgba(255,92,0,.18); color:#ff7730; }
+.tag-game { background:rgba(100,180,255,.18); color:#60aaff; }
+.tag-create { background:rgba(180,125,255,.18); color:#c090ff; }
+.tag-social { background:rgba(6,214,160,.18); color:#06d6a0; }
+.tag-mind { background:rgba(255,214,10,.18); color:#ddb800; }
+
+.act-name { font-size:15px; font-weight:700; color:#f0f0eb; line-height:1.3; transition:color .2s; }
+.act-card.checked .act-name { text-decoration:line-through; color:#555; }
+
+.act-expand-icon { font-size:13px; color:#ff5c00; transition:transform .3s; flex-shrink:0; margin-top:3px; }
+.act-card.open .act-expand-icon { transform:rotate(180deg); }
+
+.act-body {
+  display:none;
+  padding:0 18px 18px 50px;
+  border-top:1px solid #222;
+  padding-top:16px;
+}
+.act-card.open .act-body { display:block; }
+
+.act-desc { font-size:13px; color:#bbb; line-height:1.6; margin-bottom:14px; }
+.act-desc a { color:#ff7730; }
+
+.links-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+.lnk {
+  display:inline-flex; align-items:center; gap:5px;
+  font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.5px;
+  color:#ff7730; background:rgba(255,92,0,.12); border:1px solid rgba(255,92,0,.3);
+  border-radius:6px; padding:5px 10px; text-decoration:none; font-weight:700;
+  transition:background .15s, border-color .15s;
+}
+.lnk:hover { background:rgba(255,92,0,.22); border-color:rgba(255,92,0,.55); text-decoration:none; }
+.lnk.buy::before { content:'🛒'; font-size:10px; }
+.lnk.vid::before { content:'▶'; font-size:8px; }
+.lnk.course::before { content:'📚'; font-size:10px; }
+
+.hw-box {
+  background:#1a1000;
+  border:1px solid rgba(255,214,10,.25);
+  border-radius:9px;
+  padding:12px 14px;
+  font-size:13px;
+  color:#d4a800;
+  line-height:1.55;
+}
+.hw-box strong { color:#ffd60a; }
+
+/* ── QUICK WINS ── */
+.quick-section { background:#111; padding:64px 24px; border-top:1px solid #222; }
+.quick-inner { max-width:860px; margin:0 auto; }
+.quick-inner .eyebrow { color:#ff5c00; }
+.quick-inner .sec-title { color:#f0f0eb; }
+.quick-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-top:32px; }
+.quick-card { background:#1c1c1c; border:1px solid #2a2a2a; border-radius:14px; padding:20px 18px; transition:border-color .2s, transform .2s; }
+.quick-card:hover { border-color:#ff5c00; transform:translateY(-2px); }
+.quick-icon { font-size:24px; margin-bottom:8px; }
+.quick-name { font-weight:700; font-size:14px; color:#f0f0eb; margin-bottom:5px; }
+.quick-desc { font-size:12px; color:#999; line-height:1.55; }
+.quick-desc a { color:#ff7730; }
+
+/* ── FOOTER ── */
+.footer { text-align:center; padding:48px 24px; background:#f0f0eb; font-family:'Space Mono',monospace; font-size:10px; color:#999; letter-spacing:2px; }
+.footer span { color:#ff5c00; }
+
+@media(max-width:600px) {
+  .tick { padding:14px 16px; min-width:68px; }
+  .tick-num { font-size:38px; }
+  .act-body { padding-left:18px; padding-top:14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Post-Op Day 2 → 8 Weeks → Back on the Bike</div>
+  <h1>Jackson's<span class="orange">Survival<br>Guide</span></h1>
+  <p class="hero-sub">One good arm. Six weeks of recovery. <strong>Come back stronger than before.</strong></p>
+</section>
+
+<!-- COUNTDOWN -->
+<div class="countdown-wrap">
+  <div class="eyebrow">Live Countdown</div>
+  <h2>Days Until You're Free</h2>
+  <div class="ticker">
+    <div class="tick"><span class="tick-num" id="cd-d">--</span><span class="tick-label">Days</span></div>
+    <div class="tick"><span class="tick-num" id="cd-h">--</span><span class="tick-label">Hours</span></div>
+    <div class="tick"><span class="tick-num" id="cd-m">--</span><span class="tick-label">Mins</span></div>
+    <div class="tick"><span class="tick-num" id="cd-s">--</span><span class="tick-label">Secs</span></div>
+  </div>
+  <div class="target-date">TARGET: JULY 17, 2026 — 8 WEEKS FROM SURGERY</div>
+</div>
+
+<!-- QUOTE -->
+<div class="quote-bar" onclick="nextQuote()">
+  <div class="quote-text" id="qt"></div>
+  <div class="quote-attr" id="qa"></div>
+  <div class="quote-hint">tap for next →</div>
+</div>
+
+<!-- MILESTONES -->
+<section class="section">
+  <div class="eyebrow">The Road Back</div>
+  <div class="sec-title">Milestones</div>
+  <div class="timeline">
+
+    <div class="milestone" onclick="toggleMilestone(this)">
+      <div class="m-dot"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="m-card">
+        <div class="m-icon">🔪</div>
+        <div class="m-info">
+          <div class="m-date">May 22, 2026</div>
+          <div class="m-name">Surgery — Done</div>
+          <div class="m-desc">Made it through. The hardest part is behind you.</div>
+        </div>
+        <div class="m-badge">Check Off</div>
+      </div>
+    </div>
+
+    <div class="milestone" onclick="toggleMilestone(this)">
+      <div class="m-dot"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="m-card">
+        <div class="m-icon">🩹</div>
+        <div class="m-info">
+          <div class="m-date">May 28, 2026</div>
+          <div class="m-name">Bandages Come Off</div>
+          <div class="m-desc">First look at the war wounds. You earned those scars.</div>
+        </div>
+        <div class="m-badge">Check Off</div>
+      </div>
+    </div>
+
+    <div class="milestone" onclick="toggleMilestone(this)">
+      <div class="m-dot"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="m-card">
+        <div class="m-icon">🦾</div>
+        <div class="m-info">
+          <div class="m-date">June 2, 2026</div>
+          <div class="m-name">Cast On — Knee Bends Again</div>
+          <div class="m-desc">Healing is real. Mobility starts coming back.</div>
+        </div>
+        <div class="m-badge">Check Off</div>
+      </div>
+    </div>
+
+    <div class="milestone" onclick="toggleMilestone(this)">
+      <div class="m-dot"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="m-card">
+        <div class="m-icon">➕</div>
+        <div class="m-info">
+          <div class="m-date">More coming — Lauren adds here</div>
+          <div class="m-name">Next Milestone</div>
+          <div class="m-desc">Duplicate this block in the HTML to add more as they come.</div>
+        </div>
+        <div class="m-badge">Check Off</div>
+      </div>
+    </div>
+
+    <div class="milestone" onclick="toggleMilestone(this)">
+      <div class="m-dot"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="m-card">
+        <div class="m-icon">🚴</div>
+        <div class="m-info">
+          <div class="m-date">July 17, 2026</div>
+          <div class="m-name">Back on the Bike</div>
+          <div class="m-desc">Eight weeks. Now go send it.</div>
+        </div>
+        <div class="m-badge">Check Off</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="eyebrow">Your Progress</div>
+    <div class="sec-title">How You're Stacking Up</div>
+    <div class="buckets-grid">
+      <div class="bucket">
+        <div class="bucket-icon">🔧</div>
+        <div class="bucket-name">Mechanics</div>
+        <div class="bar-bg"><div class="bar-fill" id="bar-mech"></div></div>
+        <div class="bar-pct" id="pct-mech">0%</div>
+        <div class="bar-count" id="cnt-mech">0 of 0</div>
+      </div>
+      <div class="bucket">
+        <div class="bucket-icon">🎮</div>
+        <div class="bucket-name">Gaming</div>
+        <div class="bar-bg"><div class="bar-fill" id="bar-game"></div></div>
+        <div class="bar-pct" id="pct-game">0%</div>
+        <div class="bar-count" id="cnt-game">0 of 0</div>
+      </div>
+      <div class="bucket">
+        <div class="bucket-icon">🎬</div>
+        <div class="bucket-name">Creative</div>
+        <div class="bar-bg"><div class="bar-fill" id="bar-create"></div></div>
+        <div class="bar-pct" id="pct-create">0%</div>
+        <div class="bar-count" id="cnt-create">0 of 0</div>
+      </div>
+      <div class="bucket">
+        <div class="bucket-icon">👥</div>
+        <div class="bucket-name">Social</div>
+        <div class="bar-bg"><div class="bar-fill" id="bar-social"></div></div>
+        <div class="bar-pct" id="pct-social">0%</div>
+        <div class="bar-count" id="cnt-social">0 of 0</div>
+      </div>
+      <div class="bucket">
+        <div class="bucket-icon">🧠</div>
+        <div class="bucket-name">Mind</div>
+        <div class="bar-bg"><div class="bar-fill" id="bar-mind"></div></div>
+        <div class="bar-pct" id="pct-mind">0%</div>
+        <div class="bar-count" id="cnt-mind">0 of 0</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BIG BETS -->
+<section class="section">
+  <div class="eyebrow">The Core Plan</div>
+  <div class="sec-title">Your 4 Big Bets</div>
+  <div class="bets-grid">
+    <div class="bet"><div class="bet-icon">🔧</div><div class="bet-title">Ebike Mechanic</div><div class="bet-desc">Learn your bike inside out. Come back knowing more than anyone at the park.</div></div>
+    <div class="bet"><div class="bet-icon">🎬</div><div class="bet-title">Video Creator</div><div class="bet-desc">CapCut skills + your crew's footage = content that actually slaps.</div></div>
+    <div class="bet"><div class="bet-icon">🎮</div><div class="bet-title">One-Handed Gamer</div><div class="bet-desc">Phone games now, Access Controller for PS5, PC with remapped keys.</div></div>
+    <div class="bet"><div class="bet-icon">🏆</div><div class="bet-title">The Coach</div><div class="bet-desc">Watch their clips. Give real feedback. Stay in the sport from the sidelines.</div></div>
+  </div>
+</section>
+
+<!-- WEEKS -->
+<section class="weeks-section">
+  <div class="eyebrow">Week by Week</div>
+  <div class="sec-title">The Full Plan</div>
+
+  <!-- WEEK 1-2 -->
+  <div class="week-block" id="week1">
+    <div class="week-header" onclick="toggleWeek('week1')">
+      <div class="week-header-left">
+        <div class="week-num-label">Weeks 1 – 2</div>
+        <div class="week-title-text"><span class="accent">Survive</span> & Setup</div>
+        <div class="week-vibe">// pain is real — absorb, don't push</div>
+      </div>
+      <div class="week-chevron">▼</div>
+    </div>
+    <div class="week-body">
+
+      <!-- MECHANICS bucket -->
+      <div class="bucket-group" id="w1-mech">
+        <div class="bucket-header" onclick="toggleBucket('w1-mech')">
+          <div class="bucket-header-left">
+            <div class="bucket-header-icon">🔧</div>
+            <div class="bucket-header-name">Mechanics</div>
+            <div class="bucket-header-count">4 activities</div>
+          </div>
+          <div class="bucket-chevron">▼</div>
+        </div>
+        <div class="bucket-body">
+
+          <div class="act-card" data-bucket="mech" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content">
+                <div class="act-tags"><span class="tag tag-mech">Mechanics</span></div>
+                <div class="act-name">Deep Dive: Yozma IN10 Motor & Fardriver Controller</div>
+              </div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">Your IN10 runs a 2600W peak mid-drive motor paired with a Fardriver controller. This system is the foundation of every mod you'll ever do — understand it first before touching anything.</div>
+              <div class="links-row">
+                <a class="lnk vid" href="https://www.youtube.com/watch?v=N9m8mBKELX4" target="_blank">IN10: Upgrades & Unlocking Top Speed</a>
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=Yozma+IN10+fardriver+controller+settings" target="_blank">Fardriver Controller Settings</a>
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=mid+drive+motor+explained+electric+dirt+bike" target="_blank">Mid-Drive Motor Explained</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Watch the IN10 top speed unlock video start to finish. Understand what the Fardriver does before you ever touch a setting.</div>
+            </div>
+          </div>
+
+          <div class="act-card" data-bucket="mech" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content">
+                <div class="act-tags"><span class="tag tag-mech">Mechanics</span></div>
+                <div class="act-name">Bluetooth Dongle — Tune Your Controller from Your Phone</div>
+              </div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">One of the most popular IN10 mods. A Bluetooth dongle connects to your Fardriver controller and lets you adjust power output, speed limits, throttle response, and more — all from your phone. You can research and plan this entire mod from the couch right now.</div>
+              <div class="links-row">
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=Yozma+IN10+bluetooth+dongle+fardriver+tuning" target="_blank">Dongle Tuning Tutorial</a>
+                <a class="lnk vid" href="https://www.tiktok.com/discover/how-to-mod-a-yozma-in-10" target="_blank">TikTok: IN10 Mod Community</a>
+                <a class="lnk buy" href="https://www.amazon.com/s?k=fardriver+bluetooth+dongle" target="_blank">Fardriver Dongle (~$20–40)</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Watch the full dongle setup. Know which settings to adjust, which to leave alone, and what can brick the controller if you're careless.</div>
+            </div>
+          </div>
+
+          <div class="act-card" data-bucket="mech" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content">
+                <div class="act-tags"><span class="tag tag-mech">Mechanics</span></div>
+                <div class="act-name">Battery & BMS — Know Your Power System</div>
+              </div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">The IN10 runs a 48V 23Ah lithium battery with a BMS that protects every charge cycle. This is critical knowledge before considering any battery upgrades — including the Surron battery swap that's huge in the IN10 mod community.</div>
+              <div class="links-row">
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=ebike+battery+BMS+explained" target="_blank">BMS Explained</a>
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=Yozma+IN10+surron+battery+upgrade" target="_blank">Surron Battery Swap on IN10</a>
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=ebike+range+extender+battery+upgrade" target="_blank">Range Extender Options</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Research the Surron battery compatibility mod. Is it worth it for your riding? Write pros, cons, and total cost.</div>
+            </div>
+          </div>
+
+          <div class="act-card" data-bucket="mech" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content">
+                <div class="act-tags"><span class="tag tag-mech">Mechanics</span></div>
+                <div class="act-name">Hydraulic Brake System — Full Understanding</div>
+              </div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">The IN10 has full hydraulic disc brakes front and rear plus EABS. These are one of its strongest features and one of the most important to maintain. Knowing this system cold is non-negotiable.</div>
+              <div class="links-row">
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=hydraulic+disc+brake+bleed+ebike" target="_blank">Hydraulic Brake Bleed</a>
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=disc+brake+caliper+alignment+ebike" target="_blank">Caliper Alignment</a>
+                <a class="lnk buy" href="https://www.amazon.com/s?k=hydraulic+brake+bleed+kit+ebike" target="_blank">Brake Bleed Kit (~$15)</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Watch the full brake bleed process. Know the signs of air in the lines before it becomes a problem on a trail.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- GAMING bucket -->
+      <div class="bucket-group" id="w1-game">
+        <div class="bucket-header" onclick="toggleBucket('w1-game')">
+          <div class="bucket-header-left">
+            <div class="bucket-header-icon">🎮</div>
+            <div class="bucket-header-name">Gaming</div>
+            <div class="bucket-header-count">1 activity</div>
+          </div>
+          <div class="bucket-chevron">▼</div>
+        </div>
+        <div class="bucket-body">
+
+          <div class="act-card" data-bucket="game" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content">
+                <div class="act-tags"><span class="tag tag-game">Gaming</span></div>
+                <div class="act-name">Set Up One-Handed Gaming</div>
+              </div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">Download phone games now. Lauren — seriously consider the Access Controller if he's dying without COD.</div>
+              <div class="links-row">
+                <a class="lnk buy" href="https://www.playstation.com/en-us/accessories/access-controller/" target="_blank">PS5 Access Controller (~$90)</a>
+                <a class="lnk vid" href="https://apps.apple.com/us/app/geometry-dash/id625334537" target="_blank">Geometry Dash</a>
+                <a class="lnk vid" href="https://apps.apple.com/us/app/alto-s-odyssey/id1182456409" target="_blank">Alto's Odyssey</a>
+                <a class="lnk vid" href="https://apps.apple.com/us/app/subway-surfers/id512939461" target="_blank">Subway Surfers</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Try Geometry Dash for 20 minutes. Beat level 1. It's harder than it looks.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CREATIVE bucket -->
+      <div class="bucket-group" id="w1-create">
+        <div class="bucket-header" onclick="toggleBucket('w1-create')">
+          <div class="bucket-header-left">
+            <div class="bucket-header-icon">🎬</div>
+            <div class="bucket-header-name">Creative</div>
+            <div class="bucket-header-count">1 activity</div>
+          </div>
+          <div class="bucket-chevron">▼</div>
+        </div>
+        <div class="bucket-body">
+
+          <div class="act-card" data-bucket="create" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content">
+                <div class="act-tags"><span class="tag tag-create">Creative</span></div>
+                <div class="act-name">CapCut — Level Up Your Edits</div>
+              </div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">You already know CapCut. Now actually push it — advanced transitions, beat syncing, color grading, text effects. Time to go from good edits to edits that actually get saved and reshared.</div>
+              <div class="links-row">
+                <a class="lnk course" href="https://www.youtube.com/results?search_query=capcut+advanced+transitions+2024" target="_blank">Advanced Transitions</a>
+                <a class="lnk course" href="https://www.youtube.com/results?search_query=capcut+transitions+tutorial" target="_blank">Transitions</a>
+                <a class="lnk course" href="https://www.youtube.com/results?search_query=capcut+color+grading+tutorial" target="_blank">Color Grading</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Edit one clip from your friends using only things you learned from the tutorial. Send it to the group.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Gaming Night moved to week 1 -->
+      <div class="bucket-group" id="w1-game2">
+        <div class="bucket-header" onclick="toggleBucket('w1-game2')">
+          <div class="bucket-header-left"><div class="bucket-header-icon">🎮</div><div class="bucket-header-name">Gaming Night</div><div class="bucket-header-count">1 activity</div></div>
+          <div class="bucket-chevron">▼</div>
+        </div>
+        <div class="bucket-body">
+          <div class="act-card" data-bucket="game" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content"><div class="act-tags"><span class="tag tag-game">Gaming</span></div><div class="act-name">Lock In Weekly Gaming Night with Your Crew</div></div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">Same night every week. Rocket League or COD with your friends. Bragging rights on the line. Set this up now — don't wait.</div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Pick the night this week. Text the group. Make it a standing thing.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WEEK 2-3 -->
+  <div class="week-block" id="week2">
+    <div class="week-header" onclick="toggleWeek('week2')">
+      <div class="week-header-left">
+        <div class="week-num-label">Weeks 2 – 3</div>
+        <div class="week-title-text"><span class="accent">Get</span> Into It</div>
+        <div class="week-vibe">// energy coming back — time to actually do stuff</div>
+      </div>
+      <div class="week-chevron">▼</div>
+    </div>
+    <div class="week-body">
+
+      <div class="bucket-group" id="w2-mech">
+        <div class="bucket-header" onclick="toggleBucket('w2-mech')">
+          <div class="bucket-header-left"><div class="bucket-header-icon">🔧</div><div class="bucket-header-name">Mechanics</div><div class="bucket-header-count">3 activities</div></div>
+          <div class="bucket-chevron">▼</div>
+        </div>
+        <div class="bucket-body">
+
+          <div class="act-card" data-bucket="mech" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content"><div class="act-tags"><span class="tag tag-mech">Mechanics</span></div><div class="act-name">Clean the Chain & Lube It</div></div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">The IN10 uses a chain drive system — unlike hub motors, this means the chain is directly tied to your power delivery. A dirty or dry chain on the IN10 is losing you real performance. Lauren is your left hand for this one.</div>
+              <div class="links-row">
+                <a class="lnk vid" href="https://www.youtube.com/watch?v=_QDQ7texGhc" target="_blank">Park Tool: Chain Cleaning</a>
+                <a class="lnk buy" href="https://www.amazon.com/s?k=bike+chain+degreaser+lube+kit" target="_blank">Chain Cleaning Kit (~$20)</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Degrease, dry, lube. Spin the cranks after and feel the difference.</div>
+            </div>
+          </div>
+
+          <div class="act-card" data-bucket="mech" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content"><div class="act-tags"><span class="tag tag-mech">Mechanics</span></div><div class="act-name">Check & Adjust Brake Pads</div></div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">Bad brakes caused the crash. Knowing this is non-negotiable for any serious rider.</div>
+              <div class="links-row">
+                <a class="lnk vid" href="https://www.youtube.com/watch?v=RGbkrUmK-pQ" target="_blank">Park Tool: Brake Adjustment</a>
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=ebike+disc+brake+adjustment" target="_blank">Disc Brake on Ebike</a>
+                <a class="lnk buy" href="https://www.amazon.com/s?k=bike+brake+pads+replacement" target="_blank">Replacement Pads (~$15)</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Inspect both pads. Replace if worn. Adjust caliper so there's no rub.</div>
+            </div>
+          </div>
+
+          <div class="act-card" data-bucket="mech" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content"><div class="act-tags"><span class="tag tag-mech">Mechanics</span></div><div class="act-name">Build Your Dream Upgrade List</div></div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">You've got time and Lauren said you're cheap right now lol. The IN10 has a dedicated mod community — Mazo Mods, Ride or Die R&D, and TB Electric Moto all make IN10-specific parts. Research every upgrade, watch reviews, rank by priority.</div>
+              <div class="links-row">
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=Yozma+IN10+upgrades+mods" target="_blank">IN10 Mods on YouTube</a>
+                <a class="lnk buy" href="https://mazomods.com/collections/yozma-in10-parts" target="_blank">Mazo Mods IN10 Parts</a>
+                <a class="lnk buy" href="https://rodrandd.com/collections/yozma-aftermarket-upgrade-parts" target="_blank">Ride or Die R&D</a>
+                <a class="lnk buy" href="https://tbelectricmoto.com/collections/yozma-in-10-parts" target="_blank">TB Electric Moto</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Make a ranked list of 5 IN10-specific upgrades with links and prices. Hit the Mazo Mods and Ride or Die R&D stores specifically.</div>
+            </div>
+          </div>
+
+          <div class="act-card" data-bucket="mech" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content"><div class="act-tags"><span class="tag tag-mech">Mechanics</span></div><div class="act-name">Sprocket Swap — More Torque or More Top Speed</div></div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">The IN10's chain drive system means you can change the sprocket ratio to tune your ride. Bigger rear sprocket = more torque and hill climbing. Smaller = higher top speed. This is one of the best mechanical mods on the IN10 and costs almost nothing.</div>
+              <div class="links-row">
+                <a class="lnk vid" href="https://yozmain10.com/yozma-mods-to-increase-top-speed-and-hill-climbing-in10-guide/" target="_blank">IN10 Sprocket Mod Guide</a>
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=Yozma+IN10+sprocket+upgrade+torque+speed" target="_blank">Sprocket Swap Video</a>
+                <a class="lnk buy" href="https://rodrandd.com/collections/yozma-aftermarket-upgrade-parts" target="_blank">Ride or Die R&D Parts</a>
+                <a class="lnk buy" href="https://tbelectricmoto.com/collections/yozma-in-10-parts" target="_blank">TB Electric Moto IN10 Parts</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Decide — do you want more torque for trails and jumps, or more top speed for open runs? Research both sprocket options and pick your setup.</div>
+            </div>
+          </div>
+
+          <div class="act-card" data-bucket="mech" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content"><div class="act-tags"><span class="tag tag-mech">Mechanics</span></div><div class="act-name">Suspension Tuning — Front Fork & Rear Nitrogen Shock</div></div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">The IN10 has a 220mm-travel hydraulic front fork and an adjustable nitrogen rear shock. Most riders never touch the settings — you're going to actually tune them for your weight and your riding style.</div>
+              <div class="links-row">
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=dirt+bike+suspension+setup+tuning+rider+weight" target="_blank">Suspension Tuning for Your Weight</a>
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=nitrogen+rear+shock+adjustment+dirt+bike" target="_blank">Rear Shock Adjustment</a>
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=front+fork+oil+change+dirt+bike" target="_blank">Fork Oil Change</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Look up the correct sag setting for your weight on the IN10. Adjust the rear preload and note the difference in how the bike sits.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="bucket-group" id="w2-create">
+        <div class="bucket-header" onclick="toggleBucket('w2-create')">
+          <div class="bucket-header-left"><div class="bucket-header-icon">🎬</div><div class="bucket-header-name">Creative</div><div class="bucket-header-count">1 activity</div></div>
+          <div class="bucket-chevron">▼</div>
+        </div>
+        <div class="bucket-body">
+
+          <div class="act-card" data-bucket="create" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content"><div class="act-tags"><span class="tag tag-create">Creative</span></div><div class="act-name">Edit Your First Real Video</div></div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">Take clips from your friends and make an actual edit — transitions, Ken Carson on the soundtrack, text overlays, color grade. Post it. Tag them.</div>
+              <div class="links-row">
+                <a class="lnk course" href="https://www.youtube.com/results?search_query=capcut+advanced+editing+tutorial" target="_blank">Advanced CapCut</a>
+                <a class="lnk course" href="https://www.youtube.com/results?search_query=how+to+sync+music+beats+capcut" target="_blank">Beat Sync Tutorial</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Sync at least 3 clips to a beat drop. That's what makes edits actually hit.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+
+  <!-- WEEK 3-4 -->
+  <div class="week-block" id="week3">
+    <div class="week-header" onclick="toggleWeek('week3')">
+      <div class="week-header-left">
+        <div class="week-num-label">Weeks 3 – 4</div>
+        <div class="week-title-text"><span class="accent">Level</span> Up</div>
+        <div class="week-vibe">// in the groove — go deeper on everything</div>
+      </div>
+      <div class="week-chevron">▼</div>
+    </div>
+    <div class="week-body">
+
+      <div class="bucket-group" id="w3-mech">
+        <div class="bucket-header" onclick="toggleBucket('w3-mech')">
+          <div class="bucket-header-left"><div class="bucket-header-icon">🔧</div><div class="bucket-header-name">Mechanics</div><div class="bucket-header-count">2 activities</div></div>
+          <div class="bucket-chevron">▼</div>
+        </div>
+        <div class="bucket-body">
+
+          <div class="act-card" data-bucket="mech" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content"><div class="act-tags"><span class="tag tag-mech">Mechanics</span></div><div class="act-name">Inspect & True the Wheels</div></div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">Wheel truing is a skill most riders never learn and always pay someone else for. You're learning it now.</div>
+              <div class="links-row">
+                <a class="lnk vid" href="https://www.youtube.com/watch?v=9ZPMqumBpZc" target="_blank">Park Tool: Wheel Truing</a>
+                <a class="lnk buy" href="https://www.amazon.com/s?k=bike+spoke+wrench" target="_blank">Spoke Wrench (~$8)</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Spin each wheel, look for wobble, correct with the spoke wrench. Go slow — this takes patience.</div>
+            </div>
+          </div>
+
+          <div class="act-card" data-bucket="mech" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content"><div class="act-tags"><span class="tag tag-mech">Mechanics</span></div><div class="act-name">Adjust the Derailleur</div></div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">If shifting is off, this is why. One of the most satisfying fixes when you nail it.</div>
+              <div class="links-row">
+                <a class="lnk vid" href="https://www.youtube.com/watch?v=sh-9rHm-_0I" target="_blank">Park Tool: Derailleur Adjust</a>
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=how+to+index+gears+bike" target="_blank">Gear Indexing Tutorial</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Run through all gears. Fix any skipping or hesitation. When every click is crisp, you're done.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="bucket-group" id="w3-create">
+        <div class="bucket-header" onclick="toggleBucket('w3-create')">
+          <div class="bucket-header-left"><div class="bucket-header-icon">🎬</div><div class="bucket-header-name">Creative</div><div class="bucket-header-count">1 activity</div></div>
+          <div class="bucket-chevron">▼</div>
+        </div>
+        <div class="bucket-body">
+
+          <div class="act-card" data-bucket="create" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content"><div class="act-tags"><span class="tag tag-create">Creative</span></div><div class="act-name">Start a YouTube or TikTok Channel</div></div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">You already know what good ebike content looks like. A "recovery to comeback" arc is actually compelling content people watch. Film yourself learning mechanics — that's a series.</div>
+              <div class="links-row">
+                <a class="lnk course" href="https://www.youtube.com/results?search_query=how+to+start+youtube+channel+2024" target="_blank">How to Start a Channel</a>
+                <a class="lnk course" href="https://www.youtube.com/results?search_query=tiktok+algorithm+grow+2024" target="_blank">TikTok Growth Tips</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Film one clip — even just explaining a bike part you just learned. Edit it. Post it or don't, but make it.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+
+  <!-- WEEK 4-5 -->
+  <div class="week-block" id="week4">
+    <div class="week-header" onclick="toggleWeek('week4')">
+      <div class="week-header-left">
+        <div class="week-num-label">Weeks 4 – 5</div>
+        <div class="week-title-text"><span class="accent">Build</span> Something Real</div>
+        <div class="week-vibe">// antsy and ready — channel it into output</div>
+      </div>
+      <div class="week-chevron">▼</div>
+    </div>
+    <div class="week-body">
+
+      <div class="bucket-group" id="w4-mech">
+        <div class="bucket-header" onclick="toggleBucket('w4-mech')">
+          <div class="bucket-header-left"><div class="bucket-header-icon">🔧</div><div class="bucket-header-name">Mechanics</div><div class="bucket-header-count">2 activities</div></div>
+          <div class="bucket-chevron">▼</div>
+        </div>
+        <div class="bucket-body">
+
+          <div class="act-card" data-bucket="mech" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content"><div class="act-tags"><span class="tag tag-mech">Mechanics</span></div><div class="act-name">Replace Brake Cables or Housing</div></div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">Worn cables mean spongy, unpredictable braking. Fresh cables feel like a new bike. Satisfying job with a real payoff.</div>
+              <div class="links-row">
+                <a class="lnk vid" href="https://www.youtube.com/watch?v=FNmNHuqUQPE" target="_blank">Park Tool: Cable Replacement</a>
+                <a class="lnk buy" href="https://www.amazon.com/s?k=bike+brake+cable+housing+kit" target="_blank">Cable + Housing Kit (~$20)</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Replace front or rear brake cable. Cut housing clean, route correctly, bed in the brakes after.</div>
+            </div>
+          </div>
+
+          <div class="act-card" data-bucket="mech" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content"><div class="act-tags"><span class="tag tag-mech">Mechanics</span></div><div class="act-name">Design Your Next Ramp Build</div></div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">Can't build it yet but you CAN plan it. Sketch dimensions, research materials, watch build videos, price it out. When you're cleared — the plan is ready.</div>
+              <div class="links-row">
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=how+to+build+a+bike+ramp+diy" target="_blank">DIY Ramp Builds</a>
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=mountain+bike+jump+build+tutorial" target="_blank">Jump Build Tutorial</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Sketch the ramp with real measurements. List every material you'd need and the total cost.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="bucket-group" id="w4-create">
+        <div class="bucket-header" onclick="toggleBucket('w4-create')">
+          <div class="bucket-header-left"><div class="bucket-header-icon">🎬</div><div class="bucket-header-name">Creative</div><div class="bucket-header-count">1 activity</div></div>
+          <div class="bucket-chevron">▼</div>
+        </div>
+        <div class="bucket-body">
+
+          <div class="act-card" data-bucket="create" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content"><div class="act-tags"><span class="tag tag-create">Creative</span></div><div class="act-name">Make a Full Crew Edit — Week in Review</div></div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">Collect a full week of clips from your friends and make a proper edit. Transitions, color grade, beat sync, the whole thing. This is the kind of video that gets shared.</div>
+              <div class="links-row">
+                <a class="lnk course" href="https://www.youtube.com/results?search_query=capcut+cinematic+edit+tutorial" target="_blank">Cinematic Edit Tutorial</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Aim for 60–90 seconds. Under 2 minutes keeps people watching. Post to TikTok or YouTube Shorts.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="bucket-group" id="w4-mind">
+        <div class="bucket-header" onclick="toggleBucket('w4-mind')">
+          <div class="bucket-header-left"><div class="bucket-header-icon">🧠</div><div class="bucket-header-name">Mind & Body</div><div class="bucket-header-count">1 activity</div></div>
+          <div class="bucket-chevron">▼</div>
+        </div>
+        <div class="bucket-body">
+
+          <div class="act-card" data-bucket="mind" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content"><div class="act-tags"><span class="tag tag-mind">Mind</span></div><div class="act-name">Right-Side Strength Work</div></div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">Ask your PT what you can do with your right arm and leg. Even light stuff adds up over 6 weeks. Consistency beats intensity right now.</div>
+              <div class="links-row">
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=one+arm+workout+injury+recovery" target="_blank">One-Arm Recovery Workout</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> 10 minutes every day of whatever PT clears. Small things stack.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WEEK 5-8 -->
+  <div class="week-block" id="week5">
+    <div class="week-header" onclick="toggleWeek('week5')">
+      <div class="week-header-left">
+        <div class="week-num-label">Weeks 5 – 8</div>
+        <div class="week-title-text"><span class="accent">Almost</span> There</div>
+        <div class="week-vibe">// light at the end — finish strong, don't get sloppy</div>
+      </div>
+      <div class="week-chevron">▼</div>
+    </div>
+    <div class="week-body">
+
+      <div class="bucket-group" id="w5-mech">
+        <div class="bucket-header" onclick="toggleBucket('w5-mech')">
+          <div class="bucket-header-left"><div class="bucket-header-icon">🔧</div><div class="bucket-header-name">Mechanics</div><div class="bucket-header-count">1 activity</div></div>
+          <div class="bucket-chevron">▼</div>
+        </div>
+        <div class="bucket-body">
+
+          <div class="act-card" data-bucket="mech" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content"><div class="act-tags"><span class="tag tag-mech">Mechanics</span></div><div class="act-name">Full Pre-Ride Tune-Up</div></div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">Complete inspection before you're cleared: chain lubed, brakes dialed, tires at correct PSI, all bolts checked, wheels true. You know how to do all of this now.</div>
+              <div class="links-row">
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=full+bike+tune+up+checklist" target="_blank">Full Tune-Up Checklist</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Every system, top to bottom. Sign off on it yourself. Your bike should be in the best shape it's ever been.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="bucket-group" id="w5-create">
+        <div class="bucket-header" onclick="toggleBucket('w5-create')">
+          <div class="bucket-header-left"><div class="bucket-header-icon">🎬</div><div class="bucket-header-name">Creative</div><div class="bucket-header-count">1 activity</div></div>
+          <div class="bucket-chevron">▼</div>
+        </div>
+        <div class="bucket-body">
+
+          <div class="act-card" data-bucket="create" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content"><div class="act-tags"><span class="tag tag-create">Creative</span></div><div class="act-name">Film the Comeback Video</div></div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">Document the prep, the first time back on the bike, the first run. Edit it with the full arc — accident to comeback. This content writes itself and it'll hit different.</div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Have someone else hold the camera for the first ride. You can't edit footage you didn't shoot.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="bucket-group" id="w5-social">
+        <div class="bucket-header" onclick="toggleBucket('w5-social')">
+          <div class="bucket-header-left"><div class="bucket-header-icon">👥</div><div class="bucket-header-name">Social</div><div class="bucket-header-count">1 activity</div></div>
+          <div class="bucket-chevron">▼</div>
+        </div>
+        <div class="bucket-body">
+
+          <div class="act-card" data-bucket="social" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content"><div class="act-tags"><span class="tag tag-social">Social</span></div><div class="act-name">Lock In the Group Ride for Day One Back</div></div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">Set the date. Tell your crew. Make it a thing. You've been coaching from the sidelines for weeks — now it's your turn.</div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Send the date and spot at least 2 weeks out. Nobody gets an excuse to miss it.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="bucket-group" id="w5-mind">
+        <div class="bucket-header" onclick="toggleBucket('w5-mind')">
+          <div class="bucket-header-left"><div class="bucket-header-icon">🧠</div><div class="bucket-header-name">Mind</div><div class="bucket-header-count">1 activity</div></div>
+          <div class="bucket-chevron">▼</div>
+        </div>
+        <div class="bucket-body">
+
+          <div class="act-card" data-bucket="mind" onclick="toggleActivity(event,this)">
+            <div class="act-top">
+              <div class="act-checkbox"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              <div class="act-top-content"><div class="act-tags"><span class="tag tag-mind">Mind</span></div><div class="act-name">Visualization — Your Brain is Still Training</div></div>
+              <div class="act-expand-icon">▼</div>
+            </div>
+            <div class="act-body">
+              <div class="act-desc">Sounds corny but pro athletes actually do this and there's real science behind it. Watch clips of tricks you want to land, then close your eyes and mentally run through them. Your brain doesn't fully know the difference.</div>
+              <div class="links-row">
+                <a class="lnk vid" href="https://www.youtube.com/results?search_query=sports+visualization+technique+athletes" target="_blank">How Athletes Use Visualization</a>
+              </div>
+              <div class="hw-box"><strong>🎯 Homework:</strong> Pick one trick. Watch it 10 times. Close your eyes, run through it yourself three times. Do it every day.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- QUICK WINS -->
+<section class="quick-section">
+  <div class="quick-inner">
+    <div class="eyebrow">Anytime, Any Day</div>
+    <div class="sec-title">Quick Wins</div>
+    <div class="quick-grid">
+      <div class="quick-card"><div class="quick-icon">🎵</div><div class="quick-name">Build the Comeback Playlist</div><div class="quick-desc">Ken Carson deep dive. Find his influences. Build the playlist for your first ride back. <a href="https://open.spotify.com/search/Ken%20Carson" target="_blank">Spotify →</a></div></div>
+      <div class="quick-card"><div class="quick-icon">📺</div><div class="quick-name">Watch Like a Creator</div><div class="quick-desc">Watch <a href="https://www.youtube.com/results?search_query=Logan+Taylor+ebike" target="_blank">Logan Taylor</a> with a new eye — notice HOW they edit, what angles, why it works.</div></div>
+      <div class="quick-card"><div class="quick-icon">🧩</div><div class="quick-name">Phone Games</div><div class="quick-desc"><a href="https://apps.apple.com/us/app/geometry-dash/id625334537" target="_blank">Geometry Dash</a> · <a href="https://apps.apple.com/us/app/alto-s-odyssey/id1182456409" target="_blank">Alto's Odyssey</a> · <a href="https://apps.apple.com/us/app/subway-surfers/id512939461" target="_blank">Subway Surfers</a> · <a href="https://apps.apple.com/us/app/crossy-road/id924978211" target="_blank">Crossy Road</a></div></div>
+      <div class="quick-card"><div class="quick-icon">🛒</div><div class="quick-name">Window Shop Upgrades</div><div class="quick-desc"><a href="https://www.pinkbike.com/buysell/" target="_blank">Pinkbike Buy/Sell</a> · <a href="https://www.vitalmtb.com" target="_blank">Vital MTB</a> · <a href="https://www.chainreactioncycles.com" target="_blank">Chain Reaction</a></div></div>
+      <div class="quick-card"><div class="quick-icon">📐</div><div class="quick-name">Sketch Your Dream Setup</div><div class="quick-desc">Ramp layout, dream bike spec, ideal trail design. One-handed sketching counts as building.</div></div>
+      <div class="quick-card"><div class="quick-icon">🎥</div><div class="quick-name">Rabbit Hole of the Day</div><div class="quick-desc"><a href="https://www.youtube.com/results?search_query=ebike+motor+deep+dive" target="_blank">Ebike motors</a> · <a href="https://www.youtube.com/results?search_query=ramp+building+mtb" target="_blank">Ramp builds</a> · <a href="https://www.youtube.com/results?search_query=downhill+mtb+tricks+breakdown" target="_blank">Trick breakdowns</a>. One topic, go deep.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  Built for <span>Jackson</span> — surgery day → week 8 → back on the bike 🤙<br><br>
+  <span style="color:#bbb; font-size:9px;">Lauren — duplicate any milestone block in the HTML to add more milestones as they come.</span>
+</div>
+
+<script>
+// ── COUNTDOWN ──
+const endDate = new Date('2026-07-17T00:00:00');
+function updateCD() {
+  const diff = endDate - Date.now();
+  if (diff <= 0) { ['d','h','m','s'].forEach(x => document.getElementById('cd-'+x).textContent = '0'); return; }
+  document.getElementById('cd-d').textContent = Math.floor(diff/86400000);
+  document.getElementById('cd-h').textContent = String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+}
+updateCD(); setInterval(updateCD, 1000);
+
+// ── QUOTES ──
+const quotes = [
+  {t:"The comeback is always stronger than the setback.",a:"Unknown"},
+  {t:"You don't get better on the days you feel like going. You get better on the days you don't want to go — but you go anyway.",a:"Pelé"},
+  {t:"Champions are made from something deep inside them — a desire, a dream, a vision.",a:"Muhammad Ali"},
+  {t:"It's not whether you get knocked down. It's whether you get back up.",a:"Vince Lombardi"},
+  {t:"Pain is temporary. Quitting lasts forever.",a:"Lance Armstrong"},
+  {t:"Strength does not come from winning. Your struggles develop your strengths.",a:"Arnold Schwarzenegger"},
+  {t:"Obstacles don't have to stop you. If you run into a wall, don't give up — figure out how to climb it.",a:"Michael Jordan"},
+  {t:"Hard work beats talent when talent doesn't work hard.",a:"Tim Notke"},
+  {t:"The harder the battle, the sweeter the victory.",a:"Les Brown"},
+  {t:"Every setback is a setup for a comeback.",a:"T.D. Jakes"},
+  {t:"You were given this life because you are strong enough to live it.",a:"Robin Sharma"},
+  {t:"Do not let what you cannot do interfere with what you can do.",a:"John Wooden"},
+];
+let qi = Math.floor(Math.random()*quotes.length);
+function setQ(i){ document.getElementById('qt').textContent='\u201C'+quotes[i].t+'\u201D'; document.getElementById('qa').textContent='— '+quotes[i].a; }
+function nextQuote(){ const el=document.getElementById('qt'); el.style.opacity='0'; setTimeout(()=>{ qi=(qi+1)%quotes.length; setQ(qi); el.style.opacity='1'; },220); }
+setQ(qi);
+
+// ── MILESTONE ──
+function triggerRipple(){
+  const o=document.createElement('div'); o.className='ripple-overlay';
+  [0,150,280].forEach(d=>{ setTimeout(()=>{ if(o.parentNode){ const r=document.createElement('div'); r.className='rring'; o.appendChild(r); }},d); });
+  document.body.appendChild(o);
+  const f=document.createElement('div'); f.className='flash-text'; f.innerHTML='LET\'S<br>GO 🔥'; document.body.appendChild(f);
+  setTimeout(()=>{ o.remove(); f.remove(); },2200);
+}
+function toggleMilestone(el){
+  const done=el.classList.toggle('done');
+  el.querySelector('.m-badge').textContent = done ? '✓ Done' : 'Check Off';
+  if(done) triggerRipple();
+}
+
+// ── WEEK TOGGLE ──
+function toggleWeek(id){ document.getElementById(id).classList.toggle('open'); }
+
+// ── BUCKET TOGGLE ──
+function toggleBucket(id){ document.getElementById(id).classList.toggle('open'); }
+
+// ── ACTIVITY TOGGLE + PROGRESS ──
+const totals={mech:0,game:0,create:0,social:0,mind:0};
+const done={mech:0,game:0,create:0,social:0,mind:0};
+document.querySelectorAll('.act-card[data-bucket]').forEach(el=>{ totals[el.dataset.bucket]=(totals[el.dataset.bucket]||0)+1; });
+
+function updateBars(){
+  Object.keys(totals).forEach(b=>{
+    const pct=totals[b]>0?Math.round((done[b]/totals[b])*100):0;
+    document.getElementById('bar-'+b).style.width=pct+'%';
+    document.getElementById('pct-'+b).textContent=pct+'%';
+    document.getElementById('cnt-'+b).textContent=done[b]+' of '+totals[b];
+  });
+}
+updateBars();
+
+function toggleActivity(e,el){
+  if(e.target.tagName==='A') return;
+  const b=el.dataset.bucket;
+  // Toggle expand
+  el.classList.toggle('open');
+  // Toggle check if clicking the checkbox area
+  const inCheck = e.target.closest('.act-checkbox') || e.target.closest('.act-name');
+  if(inCheck){
+    const wasDone=el.classList.contains('checked');
+    if(!wasDone){ el.classList.add('checked'); done[b]++; }
+    else{ el.classList.remove('checked'); done[b]--; }
+    updateBars();
+  }
+}
+</script>
+</body>
+</html>
